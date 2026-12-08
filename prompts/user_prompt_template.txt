@@ -1,0 +1,8 @@
+Computed facts (authoritative, reporting date {as_of}):
+
+{facts}
+
+Question: {question}
+
+Answer strictly from the computed facts above. If the facts do not support an
+answer, reply with exactly: UNANSWERABLE

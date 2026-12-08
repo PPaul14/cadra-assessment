@@ -27,6 +27,31 @@ Starter repository for the Cadra F1 walking-skeleton capstone. Use OpenCode with
 6. Push your work to a **public** GitHub repository.
 7. Submit your repo URL on the F1 demo page.
 
+## Run the dashboard server
+
+The app has no third-party dependencies (standard library only), so there is
+nothing to install.
+
+1. Set your Gemini API key:
+   ```bash
+   export GEMINI_API_KEY=<your-key>        # Windows PowerShell: $env:GEMINI_API_KEY="<your-key>"
+   ```
+   Optional overrides: `LLM_BASE_URL` (default
+   `https://generativelanguage.googleapis.com/v1beta/openai`) and `LLM_MODEL`
+   (default `gemini-3.5-flash-lite`).
+2. Start the server from the repository root:
+   ```bash
+   python server.py
+   ```
+   It listens on `PORT` (default `8080`) and serves:
+   - `GET /` — the dashboard
+   - `GET /health` — `{"status": "ok"}`
+   - `GET /api/metrics` — the six scalar metrics
+   - `POST /api/ask` — `{"question": "..."}` → `{answer, status, trace_id, sources}`
+
+On Render, set the `GEMINI_API_KEY` environment variable and use `python server.py`
+as the start command.
+
 ## Python environment (optional)
 
 ```bash

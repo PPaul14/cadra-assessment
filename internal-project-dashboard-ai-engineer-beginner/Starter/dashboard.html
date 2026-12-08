@@ -2,35 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Internal project dashboard</title>
   <style>
-    body { font-family: sans-serif; margin: 2rem; }
-    table { border-collapse: collapse; }
-    th, td { border: 1px solid #ccc; padding: 0.4rem 0.8rem; text-align: left; }
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.4; }
+    h1 { margin-bottom: 0.25rem; }
+    #asof { color: #666; margin-top: 0; }
+    table { border-collapse: collapse; margin-top: 1rem; min-width: 32rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem 0.9rem; text-align: left; }
+    th { background: #f2f2f2; }
+    td.value { text-align: right; font-variant-numeric: tabular-nums; }
+    .error { color: #b00020; }
   </style>
 </head>
 <body>
   <h1>Internal project dashboard</h1>
-  <p id="asof"></p>
+  <p id="asof">Loading&hellip;</p>
   <table>
     <thead><tr><th>Metric</th><th>Value</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <script>
-    fetch('/api/metrics')
-      .then(r => r.json())
-      .then(data => {
-        document.getElementById('asof').textContent = 'as of ' + (data.as_of || '');
-        const body = document.getElementById('rows');
+    const LABELS = [
+      ["q1_hours_project_oct", "Hours — Nimbus (NMB-2025), Oct 2026", "h"],
+      ["q2_spend_vs_budget", "Harbor (HRB-2025) spend over budget", "inr"],
+      ["q3_milestone_slip_days", "Nimbus (NMB-2025) UAT sign-off slip", "days"],
+      ["q4_open_tickets", "Keel (KEL-2026) open tickets", "count"],
+      ["q5_spend_for_code", "Spend — PRJ-18 mapped to ATL-2024", "inr"],
+      ["q6_stakeholder_score", "Stakeholder score", "text"],
+    ];
+
+    function format(value, kind) {
+      if (value === null || value === undefined) return "—";
+      if (typeof value === "object") return JSON.stringify(value);
+      if (kind === "inr" && typeof value === "number") {
+        return "₹" + value.toLocaleString("en-IN");
+      }
+      if (typeof value === "number") return value.toLocaleString("en-IN");
+      return value;
+    }
+
+    fetch("/api/metrics")
+      .then((r) => r.json())
+      .then((data) => {
+        document.getElementById("asof").textContent =
+          "As of " + (data.as_of || "") + " — status: " + (data.status || "");
+        const body = document.getElementById("rows");
+        body.innerHTML = "";
         const metrics = data.metrics || {};
-        Object.getOwnPropertyNames(metrics).forEach(name => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = '<td>' + name + '</td><td>' + metrics[name] + '</td>';
+        LABELS.forEach(([key, label, kind]) => {
+          const tr = document.createElement("tr");
+          const nameCell = document.createElement("td");
+          nameCell.textContent = label;
+          const valueCell = document.createElement("td");
+          valueCell.className = "value";
+          valueCell.textContent = format(metrics[key], kind);
+          tr.appendChild(nameCell);
+          tr.appendChild(valueCell);
           body.appendChild(tr);
         });
       })
-      .catch(err => {
-        document.getElementById('asof').textContent = 'Could not load /api/metrics: ' + err;
+      .catch((err) => {
+        const asof = document.getElementById("asof");
+        asof.textContent = "Could not load /api/metrics: " + err;
+        asof.className = "error";
       });
   </script>
 </body>

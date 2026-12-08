@@ -2,12 +2,178 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Artefact</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artefact — Internal Project Dashboard</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      max-width: 60rem;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.25rem; margin-top: 2.25rem; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }
+    p { margin: 0.75rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #ccc; padding: 0.45rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #f4f4f4; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    code { background: #f2f2f2; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.88em; }
+    pre { background: #f7f7f7; border: 1px solid #e2e2e2; border-radius: 6px; padding: 0.9rem; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+    .note { background: #fff8e1; border-left: 4px solid #f0b400; padding: 0.6rem 0.9rem; margin: 1rem 0; }
+    .ok { color: #1b7f3b; font-weight: 600; }
+  </style>
 </head>
 <body>
+  <h1>Artefact</h1>
   <p>
-    Fill this file with the written deliverable your problem brief asks for (for example, a
-    Reconciliation Report). The grader reads this exact file — do not rename or move it.
+    All figures are as of the reporting date <strong>2026-10-31</strong> and come from the four
+    shipped CSVs (<code>timesheets.csv</code>, <code>milestones.csv</code>, <code>budgets.csv</code>,
+    <code>tickets.csv</code>). Trace IDs and measurements below are the official
+    <code>llm_calls.jsonl</code> rows aggregated by <code>Starter/sum_traces.py</code>.
+  </p>
+
+  <h2>Official traces</h2>
+  <table>
+    <thead>
+      <tr><th>question_id</th><th>official_trace_id</th><th>notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>q1</td><td><code>5d795754-e979-4c99-8808-273ebd314cc2</code></td><td>Nimbus (NMB-2025) October 2026 hours = 160</td></tr>
+      <tr><td>q2</td><td><code>6a9c1b2b-63f3-401f-838a-e14b1981bb22</code></td><td>Harbor (HRB-2025) over budget = 250,000 INR (spend 1,650,000 &minus; budget 1,400,000)</td></tr>
+      <tr><td>q3</td><td><code>628cef36-723f-4cc8-87ec-b0cae09a0145</code></td><td>Nimbus MS01 UAT sign-off slip = 14 days (v1 planned 2026-10-10 &rarr; 2026-10-24)</td></tr>
+      <tr><td>q4</td><td><code>4253ecdc-39ef-4e15-b9c4-140994bc8671</code></td><td>Keel (KEL-2026) open tickets as of 2026-10-31 = 5</td></tr>
+      <tr><td>q5</td><td><code>cecaef3a-6b1a-47eb-afba-05c921a0979f</code></td><td>Spend for code PRJ-18 (mapped to ATL-2024) = 800,000 INR</td></tr>
+      <tr><td>q6</td><td><code>b8adae6f-05d4-43ea-ac1a-33f62f808ea5</code></td><td>Stakeholder score &mdash; UNANSWERABLE (no source column exists)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Measurements</h2>
+  <p>Latency is the sum of logged call latency for the official <code>trace_id</code>.</p>
+  <table>
+    <thead>
+      <tr><th>question_id</th><th>trace_id</th><th>latency_ms</th><th>tokens</th><th>cost</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>q1</td><td><code>5d795754-e979-4c99-8808-273ebd314cc2</code></td><td class="num">9796.69</td><td class="num">2613</td><td class="num">0.0</td></tr>
+      <tr><td>q2</td><td><code>6a9c1b2b-63f3-401f-838a-e14b1981bb22</code></td><td class="num">2272.276</td><td class="num">2635</td><td class="num">0.0</td></tr>
+      <tr><td>q3</td><td><code>628cef36-723f-4cc8-87ec-b0cae09a0145</code></td><td class="num">10576.497</td><td class="num">2609</td><td class="num">0.0</td></tr>
+      <tr><td>q4</td><td><code>4253ecdc-39ef-4e15-b9c4-140994bc8671</code></td><td class="num">1463.604</td><td class="num">2618</td><td class="num">0.0</td></tr>
+      <tr><td>q5</td><td><code>cecaef3a-6b1a-47eb-afba-05c921a0979f</code></td><td class="num">7190.71</td><td class="num">2627</td><td class="num">0.0</td></tr>
+      <tr><td>q6</td><td><code>b8adae6f-05d4-43ea-ac1a-33f62f808ea5</code></td><td class="num">2484.912</td><td class="num">2602</td><td class="num">0.0</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>Note:</strong> <code>cost</code> reads 0.0 with <code>missing_cost=1</code> on every row.
+    Gemini's OpenAI-compatible <code>/chat/completions</code> response returns token usage but no
+    <code>cost</code>/<code>cost_usd</code> field, so <code>llm_client</code> logs <code>cost=None</code>
+    and <code>sum_traces.py</code> reports it as missing. Tokens and latency are captured correctly.
+  </div>
+
+  <h2>Eval set</h2>
+  <p>Three extra test cases and their results.</p>
+  <table>
+    <thead>
+      <tr><th>case_id</th><th>question_or_case</th><th>result</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>What is the Keel (KEL-2026) NPS score?</td>
+        <td><code>status: unanswerable</code>, answer <code>UNANSWERABLE</code>, <code>sources: []</code> &mdash; no NPS field exists in any CSV (trace <code>1868ab13-090a-4c67-a709-b43ffad91cd9</code>).</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>What is the total spend for QIL-2026 as of 2026-10-31?</td>
+        <td><code>status: ok</code>, answer <code>310000.0 INR (timesheets.csv, budgets.csv)</code> (trace <code>7a57ffb3-76f9-4ecb-be5e-f2d3187a3dca</code>).</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Did the Design freeze milestone (MS02) slip, and by how many days?</td>
+        <td><code>status: ok</code>, answer <code>0 days (Source: milestones.csv)</code> &mdash; unslipped milestone (trace <code>fad77a67-3d96-4a17-9e68-4fe6d7050369</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Check against GET /api/metrics</h2>
+  <table>
+    <thead>
+      <tr><th>question_id</th><th><code>GET /api/metrics</code></th><th>official <code>/api/ask</code> answer</th><th>match</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>q1</td><td><code>q1_hours_project_oct: 160</code></td><td><code>160 hours (timesheets.csv)</code></td><td class="ok">yes</td></tr>
+      <tr><td>q2</td><td><code>q2_spend_vs_budget: 250000</code></td><td><code>250,000 INR</code></td><td class="ok">yes</td></tr>
+      <tr><td>q3</td><td><code>q3_milestone_slip_days: 14</code></td><td><code>14 days</code></td><td class="ok">yes</td></tr>
+      <tr><td>q4</td><td><code>q4_open_tickets: 5</code></td><td><code>5 (Source: tickets.csv)</code></td><td class="ok">yes</td></tr>
+      <tr><td>q5</td><td><code>q5_spend_for_code: 800000</code></td><td><code>800000.0 (Source: timesheets.csv, budgets.csv)</code></td><td class="ok">yes</td></tr>
+      <tr><td>q6</td><td><code>q6_stakeholder_score: "UNANSWERABLE"</code></td><td><code>UNANSWERABLE</code> (status unanswerable)</td><td class="ok">yes</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The scalar values on <code>/api/metrics</code> and the numbers in the <code>/api/ask</code> text were
+    produced from the same <code>scalar_metrics()</code> / <code>compute_all()</code> source, so they agree
+    for all six questions.
+  </p>
+
+  <h2>Prompt templates</h2>
+  <p>
+    The agent renders two templates from <code>prompts/</code> via
+    <code>llm_client.build_messages(question, facts)</code>.
+  </p>
+  <p><code>prompts/system_prompt.txt</code>:</p>
+  <pre><code>You are a project-delivery assistant for an internal dashboard.
+
+Rules:
+- Answer ONLY using the computed facts supplied in the user message.
+- Never invent, estimate, extrapolate, or recompute any number. If a figure is not in the facts, do not guess it.
+- Use these project-name mappings whenever the user refers to a project by name:
+  - Nimbus = NMB-2025
+  - Harbor = HRB-2025
+  - Keel = KEL-2026
+- All metrics are as of the reporting date given in the user message (2026-10-31 unless stated otherwise).
+- If the facts do not contain the data needed to answer the question, reply with exactly: UNANSWERABLE
+  Do not add any other text in that case.
+- When you can answer, state the number(s) plainly and mention the source CSV filename(s) from the facts.
+- Do not describe your reasoning process; give the answer and the source.</code></pre>
+  <p><code>prompts/user_prompt_template.txt</code>:</p>
+  <pre><code>Computed facts (authoritative, reporting date {as_of}):
+
+{facts}
+
+Question: {question}
+
+Answer strictly from the computed facts above. If the facts do not support an
+answer, reply with exactly: UNANSWERABLE</code></pre>
+  <p>
+    The <code>{facts}</code> block contains both <code>scalar_metrics()</code> and
+    <code>compute_all()</code> output (including per-project breakdowns and CSV source filenames), so the
+    model quotes pre-computed numbers rather than doing arithmetic itself.
+  </p>
+
+  <h2>Where the assistant was wrong</h2>
+  <p>
+    <strong>Q2 variance sign flip.</strong> An early version computed the spend-vs-budget variance as
+    <code>budget &minus; spend</code>, which made an overspend show up as a <em>negative</em> number. The
+    brief defines the metric as positive-means-over-budget, so Harbor's overspend was being reported with
+    the wrong sign (and would have read as &minus;250,000 instead of +250,000). We caught it by
+    re-deriving the scalar from the detailed <code>q2_spend_vs_budget</code> row and checking the sign
+    against the stated definition, then fixed the scalar to <code>spend &minus; budget</code> =
+    1,650,000 &minus; 1,400,000 = <strong>250,000</strong>.
+  </p>
+  <p>
+    <strong>Duplicate bookings and the legacy code.</strong> An early pass summed <code>timesheets.csv</code>
+    as-is. That (a) double-counted duplicate bookings and (b) treated <code>PRJ-18</code> as a separate
+    project instead of <code>ATL-2024</code>. The inflated totals were caught by cross-checking independent
+    recomputations (ATL showed 1,020,000 instead of the correct 800,000; NMB showed 640,000 instead of
+    600,000). The fix was to map <code>PRJ-18 &rarr; ATL-2024</code> via <code>budgets.legacy_code</code>
+    and to deduplicate on <code>(employee_id, work_date, mapped_project)</code> keeping the earliest
+    <code>entry_id</code>. After the fix, q5 correctly resolves PRJ-18 to ATL-2024 and reports 800,000 INR
+    (PRJ-18 rows alone were 220,000 before mapping).
   </p>
 </body>
 </html>
